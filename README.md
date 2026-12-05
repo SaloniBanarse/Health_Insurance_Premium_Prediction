@@ -17,7 +17,7 @@ Health Insurance Prediction is a Machine Learning-based web application that pre
 - Scikit-learn
 
 ## Project Structure
-text
+```text
 Health_Insurance_Prediction/
 │
 ├── main.py
@@ -25,7 +25,7 @@ Health_Insurance_Prediction/
 ├── .gitignore
 └── templates/
     └── index.html
-
+```
 ## How to Run the Project
 
 1. Clone this repository:
