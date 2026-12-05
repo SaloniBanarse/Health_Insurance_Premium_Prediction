@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Insurance Premium Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5">
+        <div class="card shadow mx-auto" style="max-width: 700px;">
+            <div class="card-body p-4">
+
+                <h2 class="text-center text-primary mb-3">
+                    Health Insurance Premium Prediction
+                </h2>
+
+                <p class="text-center text-muted">
+                    Enter your details to estimate your insurance premium.
+                </p>
+
+                <form action="/predict" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input type="number" name="age" class="form-control"
+                                value="{{ age if age is defined else '' }}"
+                                placeholder="Enter your age" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label>
+                        <select name="gender" class="form-select" required>
+                            <option value="">Select gender</option>
+                            <option value="male" {% if gender == 'male' %}selected{% endif %}>Male</option>
+                            <option value="female" {% if gender == 'female' %}selected{% endif %}>Female</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">BMI</label>
+                        <input type="number" name="bmi" class="form-control"
+                               step="0.1" 
+                               value="{{ bmi if bmi is defined else '' }}"
+                               placeholder="Enter your BMI" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Number of Children</label>
+                        <input type="number" name="children" class="form-control"
+                               min="0" 
+                               value="{{ children if children is defined else '' }}"
+                               placeholder="Enter number of children" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Smoking Status</label>
+                        <select select name="smoker" class="form-select" required>
+                            <option value="">Select status</option>
+                            <option value="yes" {% if smoker == 'yes' %}selected{% endif %}>Yes</option>
+                            <option value="no" {% if smoker == 'no' %}selected{% endif %}>No</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Region</label>
+                        <select name="region" class="form-select" required>
+                            <option value="">Select region</option>
+                            <option value="northeast" {% if region == 'northeast' %}selected{% endif %}>Northeast</option>
+                            <option value="northwest" {% if region == 'northwest' %}selected{% endif %}>Northwest</option>
+                            <option value="southeast" {% if region == 'southeast' %}selected{% endif %}>Southeast</option>
+                            <option value="southwest" {% if region == 'southwest' %}selected{% endif %}>Southwest</option>
+                        </select>
+                    </div>
+                    
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Predict Premium
+                    </button>
+
+                </form>
+                {% if premium %}
+                    <div class="alert alert-success mt-4 text-center">
+                        <h4>Your Predicted Premium</h4>
+                        <h2>₹{{ premium }}</h2>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
