@@ -1,7 +1,7 @@
-## Health Insurance Prediction
+## Health Insurance Premium Prediction
 
 ## Project Overview
-Health Insurance Prediction is a Machine Learning-based web application that predicts estimated health insurance charges based on user input.
+Health Insurance Premium Prediction is a Machine Learning-based web application that predicts estimated health insurance charges based on user input.
 
 ## Features
 - Predicts estimated health insurance charges.
