@@ -59,7 +59,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Smoking Status</label>
-                        <select select name="smoker" class="form-select" required>
+                        <select name="smoker" class="form-select" required>
                             <option value="">Select status</option>
                             <option value="yes" {% if smoker == 'yes' %}selected{% endif %}>Yes</option>
                             <option value="no" {% if smoker == 'no' %}selected{% endif %}>No</option>
@@ -83,6 +83,12 @@
                     </button>
 
                 </form>
+                {% if error %}
+                     <div class="alert alert-danger mt-4 text-center">
+                         {{ error }}
+                     </div>
+                {% endif %}
+                
                 {% if premium %}
                     <div class="alert alert-success mt-4 text-center">
                         <h4>Your Predicted Premium</h4>

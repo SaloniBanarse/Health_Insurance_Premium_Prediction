@@ -1,9 +1,11 @@
 
 import pickle
-with open("model_health.pkl", "rb") as file:
-    model = pickle.load(file)
 from fastapi import FastAPI, Request, Form
 from fastapi.templating import Jinja2Templates
+
+# Load Machine Learning Model
+with open("model_health.pkl", "rb") as file:
+    model = pickle.load(file)
 
 app = FastAPI()
 
@@ -18,6 +20,7 @@ def home(request: Request):
         context={}
     )
 
+
 @app.post("/predict")
 def predict(
     request: Request,
@@ -28,28 +31,53 @@ def predict(
     smoker: str = Form(...),
     region: str = Form(...)
 ):
-        if gender == "female":
-            sex = 0
-        else:
-            sex = 1
 
-        if smoker == "no":
-            smoking = 0
-        else:
-            smoking = 1
+    # Input Validation
+    if age <= 0:
+        error = "Age must be greater than 0."
+    elif bmi <= 0:
+        error = "BMI must be greater than 0."
+    elif children < 0:
+        error = "Children cannot be negative."
+    else:
+        error = None
 
-        prediction = model.predict([[age, sex, bmi, children, smoking]])
-
+    
+    if error:
         return templates.TemplateResponse(
             request=request,
             name="index.html",
             context={
-                 "premium": round(float(prediction[0]), 2),
-                 "age": age,
-                 "gender": gender,
-                 "bmi": bmi,
-                 "children": children,
-                 "smoker": smoker,
-                "region": region
+                "error": error,
             }
-)
+        )
+
+    # Convert Gender
+    if gender == "female":
+        sex = 0
+    else:
+        sex = 1
+
+    # Convert Smoking Status
+    if smoker == "no":
+        smoking = 0
+    else:
+        smoking = 1
+
+    # Make Prediction
+    prediction = model.predict([[age, sex, bmi, children, smoking]])
+
+    # Return Prediction Result
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "premium": round(float(prediction[0]), 2),
+            "age": age,
+            "gender": gender,
+            "bmi": bmi,
+            "children": children,
+            "smoker": smoker,
+            "region": region
+        }
+    )
